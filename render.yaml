@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: tusur-lr1-v8
+    runtime: python
+    rootDir: lr1
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: SECRET_KEY
+        generateValue: true
+
+  - type: web
+    name: tusur-lr2-v8
+    runtime: python
+    rootDir: lr2
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT main:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
